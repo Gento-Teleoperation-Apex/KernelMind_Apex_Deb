@@ -17,23 +17,36 @@
 
 - PICO9 RTUDP 同时兼容老 APK（≤1.1.0.3，745 字节）和新 APK（≥1.1.1.0，
   897 字节，新增左右肘；按键 853、CRC 895）。
-- 录制导出：`recording.export_format` 支持仅 MCAP / CSV / HDF5；停止录制后
-  后台导出，带 `export/manifest.json`，失败写 `export-error.json`。
 - Home / IK / 录制相关配置项完善；夹爪回放、力矩反馈、关节锁与性能修复。
 - FX 传输对齐 FX Server V1。
 
 ### Pro 线：v1.1.7.6 → v1.1.7.7
 
+- Pro 头显身高与绝对模式白色虚影校准：恢复并修正
+  `offset = 0.66 × user_height − base_height`，输入与反馈互为逆变换；修正
+  160/180 cm 的方向与绝对高度（`base_height` 1.133 对齐）；Fullbody Off 新增
+  `off_user_height`（0.5–2.5 m）配置。
+- Pro 骨架 retargeting：Meta 9004 骨架按左右臂段比例与肘参考重定向；VR 重连、
+  身体丢失或操作者身高变化时重新锚定；Effortless Fullbody 模式启用 9004
+  body/身高输入并参与 retargeting。
+- Pro launch 对齐：`tracking_base_link` 静态 TF 与 Pro URDF/MJCF 的 z=-0.1
+  一致，修复绝对模式白色虚影/hook 反馈偏移；hook 门限 0.15；
+  `operator_arm_gain` 1.1。
 - 遥操作 schema 新增 `active_profile.teleop.incremental_scale`（「增量比例」，
   默认 1.0，0.1–3.0）；前端按 schema 自动显示。仅缩放接管后的双手平移，
   1.0 保持现有映射；旋转、绝对模式、接管门槛、EEF 反馈与 `position_scale` 不变，
   旧配置自动补 1.0。
 - PICO9 RTUDP 745/897 双包长；RTUDP 为 XYAB 唯一来源，不存在 JSON
   `vr_buttons` 重复路径。
-- 录制导出、Home/IK 设置、FX Server V1 及其它统一 Core 修复同步进入 Pro。
+- 录制导出（与 Gento 通用）、Home/IK 设置、FX Server V1 及其它统一 Core 修复
+  同步进入 Pro。
 
 ### 共同说明
 
+- 录制导出（Pro / Gento 通用）：`recording.export_format` 是全局配置，分别渲染到
+  Pro `data_bag_recorder` 与 Gento `gento_replay_node`；支持仅 MCAP / CSV /
+  HDF5，停止录制后后台导出，带 `export/manifest.json`，失败写
+  `export-error.json`。Pro 与 Gento 的录制器都支持，不是 Gento 专用。
 - Gento / Pro Core 保持统一主分支；UI / Camera / Tool 为独立组件，不包含在
   Core Deb。
 - 发布资产为已验收的 rc.6 构建，仅统一命名，未重建；SHA256 不变。
@@ -99,6 +112,9 @@ ARM64 与 AMD64 使用各自资产，不要跨架构安装。使用 Tool overlay
 - 升级前备份配置与当前 Deb；回滚使用上一稳定版本 Deb。
 - 老 APK 与新 APK 的 XYAB 都由 RTUDP 提供；若按键无响应，先确认 APK 版本与
   Core 是否为 rc.6 及以上。
+- 头显场景 `RobotArmModel` 相对 marker 存在约 35 mm 的固定 prefab 偏移，可能
+  表现为绿灯触发点与白色虚影有固定上下偏差；这是头显场景/APK 侧量，Core 的
+  反馈只能整体移动 marker 与模型，不能消除该相对偏移。
 
 ### 发布说明
 
@@ -122,24 +138,39 @@ ARM64 与 AMD64 使用各自资产，不要跨架构安装。使用 Tool overlay
 
 - PICO9 RTUDP accepts both the legacy 745-byte frame (APK <= 1.1.0.3) and the
   897-byte frame (APK >= 1.1.1.0, adds left/right elbows; buttons 853, CRC 895).
-- Recording export: `recording.export_format` supports MCAP-only, CSV or HDF5
-  with background export, `export/manifest.json` and `export-error.json`.
 - Home/IK/recording settings, gripper replay, torque feedback, joint locks and
   performance fixes.
 - FX transport alignment with FX Server V1.
 
 ### Pro line: v1.1.7.6 → v1.1.7.7
 
+- Pro headset height and absolute-mode ghost calibration:
+  `offset = 0.66 × user_height − base_height` with inverse input/feedback
+  transforms; corrected 160/180 cm direction and absolute height
+  (`base_height` 1.133); Fullbody Off gains `off_user_height` (0.5–2.5 m).
+- Pro skeleton retargeting: Meta 9004 skeleton retargeting with per-side
+  segment scale and elbow reference; re-anchors on VR reconnect, body loss or
+  operator height change; Effortless Fullbody enables the 9004 body/height
+  input and participates in retargeting.
+- Pro launch alignment: `tracking_base_link` static TF matches the Pro
+  URDF/MJCF z=-0.1, fixing absolute-mode ghost/hook feedback offset; hook
+  threshold 0.15; `operator_arm_gain` 1.1.
 - New schema field `active_profile.teleop.incremental_scale` ("增量比例",
   default 1.0, range 0.1–3.0), rendered automatically by the UI. It scales only
   the post-hook hand translation; 1.0 keeps the existing mapping. Rotation,
   absolute mode, hook distance, EEF feedback and `position_scale` are unchanged.
 - PICO9 RTUDP 745/897; RTUDP is the only XYAB source, with no duplicate JSON
   `vr_buttons` path.
-- Recording export, Home/IK settings, FX Server V1 and other unified fixes.
+- Recording export (shared with Gento), Home/IK settings, FX Server V1 and
+  other unified fixes.
 
 ### Common notes
 
+- Recording export (Pro / Gento shared): `recording.export_format` is a global
+  setting rendered into the Pro `data_bag_recorder` and the Gento
+  `gento_replay_node`; MCAP-only, CSV and HDF5 are supported for both, with
+  background export, `export/manifest.json` and `export-error.json`. It is not
+  a Gento-only feature.
 - Gento / Pro Core stays on one unified main branch; UI / Camera / Tool remain
   independent components and are not bundled in the Core Deb.
 - Assets are the accepted rc.6 builds, renamed only and not rebuilt.
@@ -206,6 +237,11 @@ target architecture. Manage the Tool overlay with
   previous stable Deb.
 - XYAB comes from RTUDP for both old and new APKs; if buttons do not respond,
   check the APK version and that Core is rc.6 or newer.
+- The headset scene has a fixed ~35 mm prefab offset between `RobotArmModel`
+  and the marker, which may show as a fixed vertical gap between the green
+  hook point and the white ghost; that is a headset scene/APK quantity. Core
+  feedback moves the marker and model together and cannot remove the relative
+  offset.
 
 ### Publication notes
 
