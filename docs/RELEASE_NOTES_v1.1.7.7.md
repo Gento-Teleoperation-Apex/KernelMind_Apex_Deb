@@ -50,7 +50,7 @@
 - Gento / Pro Core 保持统一主分支；UI / Camera / Tool 为独立组件，不包含在
   Core Deb。
 - 发布资产为已验收的 rc.6 构建，仅统一命名，未重建；SHA256 不变。
-- AMD64 打包修复：recorder 的 HDF5 wheel 按构建架构选择正确 pinned wheel。
+- AMD64 打包修复：recorder 的 HDF5 wheel 按构建架构选择正确 pinned wheel。该修复只在 `feature/pro-gento-unified-amd` 分支；ARM64 unified 分支与 PR 不包含 AMD64 改动。
 
 ### 配套版本
 
@@ -174,7 +174,7 @@ ARM64 与 AMD64 使用各自资产，不要跨架构安装。使用 Tool overlay
 - Gento / Pro Core stays on one unified main branch; UI / Camera / Tool remain
   independent components and are not bundled in the Core Deb.
 - Assets are the accepted rc.6 builds, renamed only and not rebuilt.
-- AMD64 packaging: the recorder HDF5 wheel is selected by build architecture.
+- AMD64 packaging: the recorder HDF5 wheel is selected by build architecture. This fix lives only on `feature/pro-gento-unified-amd`; the ARM64 unified branch/PR carries no AMD64 change.
 
 ### Companion versions
 
