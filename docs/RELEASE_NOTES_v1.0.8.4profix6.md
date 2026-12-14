@@ -44,6 +44,7 @@
 |---|---|---|
 | **Pro Core** | `v1.0.8.4profix6`（内部包版本 `1.0.8.4profix6`） | 本 Release 资产 |
 | **Common Runtime（ARM64）** | 与现有 1.0.8.4pro 环境一致（Humble/Jazzy） | [GitHub Packages](https://github.com/orgs/Gento-Teleoperation-Apex/packages) |
+| **Common Runtime（AMD64）** | 不适用（本 Release 仅 ARM64；AMD64 统一 Core 见 `v1.1.7.7`） | — |
 | **MarvinSDK** | `100343014`（现场现有环境） | 随现场 Core 环境 |
 | **Gento SDK** | 不适用（Pro 线使用 MarvinSDK） | — |
 | **Camera Deb** | 独立组件，按现场当前版本 | [Apex_Camera_Deb Releases](https://github.com/Gento-Teleoperation-Apex/Apex_Camera_Deb/releases) |
@@ -166,6 +167,7 @@ Core → Camera → Tool → UI → VR APK → Apply/重启 → 实机验收。
 |---|---|---|
 | **Pro Core** | `v1.0.8.4profix6` (internal package version `1.0.8.4profix6`) | Assets of this Release |
 | **Common Runtime (ARM64)** | Same as the existing 1.0.8.4pro environment (Humble/Jazzy) | [GitHub Packages](https://github.com/orgs/Gento-Teleoperation-Apex/packages) |
+| **Common Runtime (AMD64)** | Not applicable (this Release is ARM64-only; see `v1.1.7.7` for AMD64 unified Core) | — |
 | **MarvinSDK** | `100343014` (existing field environment) | With the field Core environment |
 | **Gento SDK** | Not applicable (the Pro line uses MarvinSDK) | — |
 | **Camera Deb** | Independent component; current field version | [Apex_Camera_Deb Releases](https://github.com/Gento-Teleoperation-Apex/Apex_Camera_Deb/releases) |
