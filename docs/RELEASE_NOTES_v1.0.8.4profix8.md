@@ -37,8 +37,8 @@
 
 | 架构 | 文件 | 大小 | SHA256 |
 |---|---|---:|---|
-| ARM64 / Humble | `kernelmind-apex_1.0.8.4profix8_humble_arm64.deb` | 343,850,880 B | `15a44940bf25440afbecf91a4ae85c5663a35e2a60959c926c1430ae7cc64f98` |
-| ARM64 / Jazzy | `kernelmind-apex_1.0.8.4profix8_jazzy_arm64.deb` | 376,926,200 B | `808c6b27b740e9b2b82a84f5d575ed16cef2cc5fcb3b398ebc5e684cb2e93c6b` |
+| ARM64 / Humble | `kernelmind-apex_1.0.8.4profix8_humble_arm64.deb` | 343,850,844 B | `56af527c0c684d12b70102a7dd6192e04d0c3bf618d91bd2450942dc6e6c3b6e` |
+| ARM64 / Jazzy | `kernelmind-apex_1.0.8.4profix8_jazzy_arm64.deb` | 376,926,176 B | `0a112d16e22a8c71d8d4580b276d09618f4c93ac516a5fb6bcbd433274055333` |
 
 原始构建文件按原名发布，附 `SHA256SUMS`。Deb 内部版本 `1.0.8.4profix8`。复用经校验的 fix7 链路（控制程序、黑匣子二进制、镜像基础层），更新 Backend Python、宿主代理、启动文件和离线镜像增量层。
 
@@ -90,8 +90,8 @@ Status: draft, awaiting final publication confirmation · Date: 2026-12-14 · Re
 
 | Architecture | File | Size | SHA256 |
 |---|---|---:|---|
-| ARM64 / Humble | `kernelmind-apex_1.0.8.4profix8_humble_arm64.deb` | 343,850,880 B | `15a44940bf25440afbecf91a4ae85c5663a35e2a60959c926c1430ae7cc64f98` |
-| ARM64 / Jazzy | `kernelmind-apex_1.0.8.4profix8_jazzy_arm64.deb` | 376,926,200 B | `808c6b27b740e9b2b82a84f5d575ed16cef2cc5fcb3b398ebc5e684cb2e93c6b` |
+| ARM64 / Humble | `kernelmind-apex_1.0.8.4profix8_humble_arm64.deb` | 343,850,844 B | `56af527c0c684d12b70102a7dd6192e04d0c3bf618d91bd2450942dc6e6c3b6e` |
+| ARM64 / Jazzy | `kernelmind-apex_1.0.8.4profix8_jazzy_arm64.deb` | 376,926,176 B | `0a112d16e22a8c71d8d4580b276d09618f4c93ac516a5fb6bcbd433274055333` |
 
 Original build filenames are preserved with `SHA256SUMS`. The internal package version is `1.0.8.4profix8`. Verified fix7 control binaries, blackbox binary and base image layers are reused with updated Backend Python, host helper, launch files and an offline image delta layer.
 
